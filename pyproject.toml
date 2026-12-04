@@ -23,7 +23,7 @@ dependencies = [
     # Pinned by commit: the contracts and skills this app is proven against.
     "ssrobot[mujoco,planning] @ git+https://github.com/personalrobotics/ssrobot@402b9c25c2e29f4d3d25864735f51b30952edfed",
     # With its sstsr adapter (ssgrasping.sstsr), whose requirements the resolver enforces.
-    "ssgrasping[sstsr] @ git+https://github.com/personalrobotics/ssgrasping@5d4e92f80db65973abb8dadc38d458be9c610216",
+    "ssgrasping[sstsr] @ git+https://github.com/personalrobotics/ssgrasping@4d4ebda2a6ce6b88200a46d8faa9b791cec81ba0",
     # With its placement extra: collision_shape, an object's collision geometry for
     # StablePlacer.place (prl_assets#50), each container's measured opening (#49), and the
     # grasp regions measured by recipe (#52), and flat resting faces for the scanned

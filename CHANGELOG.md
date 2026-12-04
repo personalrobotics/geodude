@@ -7,6 +7,10 @@
   - ssgrasping cdab288 adds an opt-in `assume_unobserved` for hands whose opening can't show a grasp (ssgrasping#59).
   - ssmjviser 1.0.1 types its render adapter (mj_viser#62).
   - The Robotiq hands' behaviour is unchanged: the `catalog` development corpus gives the same outcomes at both pins.
+- **Gripper commands go through ssrobot's checked `grip`** (#289). ssrobot moves to 402b9c2 and ssgrasping to 4d4ebda, where every gripper command is checked against the planning scene.
+  - `GeodudeArm.open`, `GeodudeArm.close` and the recycling release call `ctx.grip`, naming what the fingers may touch, instead of checking with ssgrasping's `obstructing` and then submitting. `close` allows the object the hand holds.
+  - A refused command's detail is now ssrobot's message, naming each contact as `first/second`.
+  - The outcomes are unchanged: the `catalog` and `development` corpora give the same verdict for every object, and the same simulated time, as at 80edf9d.
 - **`RecyclingRun` version 5, evaluation format 11:** outcomes may carry ssgrasping's new reason `transition_unobserved`, which a version 4 decoder rejects. Geodude's hands never produce it.
 
 ## v4.0.0 (2026-11-12)

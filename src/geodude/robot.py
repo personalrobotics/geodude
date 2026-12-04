@@ -34,7 +34,6 @@ from ssgrasping import (
     SkillResult,
     Stage,
     drop,
-    obstructing,
     run_together,
 )
 from ssrobot import (
@@ -472,33 +471,29 @@ class GeodudeArm:
 
     def open(self) -> TaskResult:
         """Open the fingers, unless the hand holds an object (``place`` it), or the fingers,
-        opened, would touch something (ssgrasping's ``obstructing``)."""
+        opened, would touch something (ssrobot's checked ``grip``)."""
         if (obj := self.holding()) is not None:
             return TaskResult(False, f"holding {obj}: place it", obj, self.side, True, True)
-        ctx = self.robot.ctx
-        try:
-            touched = obstructing(
-                ctx, ctx.snapshot(), self.arm.manipulator, self.arm.gripper, "open", ()
-            )
-        except ValidationError as e:
-            return TaskResult(
-                False, f"the fingers' end could not be checked: {e.code}", arm=self.side
-            )
-        if touched:
-            return TaskResult(
-                False, f"opened, the fingers would touch {', '.join(touched)}", arm=self.side
-            )
         return self._grip(1.0)
 
     def close(self) -> TaskResult:
-        """Close the fingers. Nothing is attached: ``pickup`` grasps."""
-        return self._grip(0.0)
+        """Close the fingers, unless, closed, they would touch something but the object
+        this hand holds. Nothing is attached: ``pickup`` grasps."""
+        held = self.holding()
+        return self._grip(0.0, allow=() if held is None else (held,))
 
-    def _grip(self, opening: float) -> TaskResult:
+    def _grip(self, opening: float, allow: tuple[str, ...] = ()) -> TaskResult:
         if self.robot.aborted:
             return TaskResult(False, ABORTED, arm=self.side, aborted=True)
         ctx = self.robot.ctx
-        execution = ctx.submit(GripperCommand(gripper=self.arm.gripper, opening=opening))
+        command = GripperCommand(gripper=self.arm.gripper, opening=opening)
+        try:
+            execution = ctx.grip(command, allow=allow)
+        except ValidationError as e:
+            if e.code == "gripper_obstructed":
+                ends = "opened" if opening == 1.0 else "closed"
+                return TaskResult(False, f"{ends}, {e.message}", arm=self.side)
+            return TaskResult(False, f"the gripper command was refused: {e.code}", arm=self.side)
         state = self.robot._wait(execution)
         status = execution.status.gripper
         ended = (

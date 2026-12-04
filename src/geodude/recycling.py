@@ -71,7 +71,6 @@ from ssgrasping import (
     grasp,
     grasp_regions,
     landing,
-    obstructing,
     place,
     run_together,
 )
@@ -1027,21 +1026,19 @@ def _release(
     target, nothing between them. None when released; otherwise why not, ``obj`` still
     attached.
 
-    As the skills check every gripper command (ssgrasping's ``obstructing``), the fingers
-    are opened only if, opened where the arm is, they would touch nothing new but
-    ``allow``: otherwise nothing is commanded, ``gripper_obstructed``, naming what they
-    would touch (personalrobotics/geodude#272: opened beside the other arm, they would
-    touch its hand, and every later plan would start in collision)."""
-    try:
-        touched = obstructing(ctx, ctx.snapshot(), arm.manipulator, arm.gripper, "open", allow)
-    except ValidationError as e:  # such as a description that declares no positions
-        return f"the fingers' end could not be checked: {e.code}"
-    if touched:
-        return (
-            f"{Reason.GRIPPER_OBSTRUCTED.value}: the fingers open would touch {', '.join(touched)}"
-        )
+    The command goes through ssrobot's checked ``grip``: the fingers are opened only if,
+    opened where the arm is, they would touch nothing new but ``allow``. Otherwise
+    nothing is commanded, ``gripper_obstructed``, naming what they would touch
+    (personalrobotics/geodude#272: opened beside the other arm, they would touch its
+    hand, and every later plan would start in collision)."""
     command = GripperCommand(gripper=arm.gripper, opening=spec.open_opening)
-    status = step_until(ctx, ctx.submit(command, timeout_ns=spec.gripper_timeout_ns), tick)
+    try:
+        execution = ctx.grip(command, allow=allow, timeout_ns=spec.gripper_timeout_ns)
+    except ValidationError as e:  # such as a description that declares no positions
+        if e.code == Reason.GRIPPER_OBSTRUCTED.value:
+            return f"{Reason.GRIPPER_OBSTRUCTED.value}: {e.message}"
+        return f"the gripper command was refused: {e.code}"
+    status = step_until(ctx, execution, tick)
     result = status.gripper
     if (
         status.state is not ExecutionState.SUCCEEDED

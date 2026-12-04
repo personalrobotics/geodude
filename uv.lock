@@ -267,9 +267,9 @@ requires-dist = [
     { name = "numpy", specifier = ">=1.26" },
     { name = "prl-assets", extras = ["placement"], git = "https://github.com/personalrobotics/prl_assets?rev=6b5cc8d029e97264c59e61631f437e5999b671fa" },
     { name = "pyyaml", specifier = ">=6.0" },
-    { name = "ssgrasping", extras = ["sstsr"], git = "https://github.com/personalrobotics/ssgrasping?rev=9e821017a2d2b7ed247ce7a5f0f92c1e77344496" },
+    { name = "ssgrasping", extras = ["sstsr"], git = "https://github.com/personalrobotics/ssgrasping?rev=5d4e92f80db65973abb8dadc38d458be9c610216" },
     { name = "ssmjviser", specifier = "==1.0.1" },
-    { name = "ssrobot", extras = ["mujoco", "planning"], git = "https://github.com/personalrobotics/ssrobot?rev=66845ecc023d40b56e76aab2363835c933c26e70" },
+    { name = "ssrobot", extras = ["mujoco", "planning"], git = "https://github.com/personalrobotics/ssrobot?rev=402b9c25c2e29f4d3d25864735f51b30952edfed" },
     { name = "sstsr", specifier = "==4.5.0" },
 ]
 
@@ -988,7 +988,7 @@ ssik = [
 [[package]]
 name = "ssgrasping"
 version = "0.0.1"
-source = { git = "https://github.com/personalrobotics/ssgrasping?rev=9e821017a2d2b7ed247ce7a5f0f92c1e77344496#9e821017a2d2b7ed247ce7a5f0f92c1e77344496" }
+source = { git = "https://github.com/personalrobotics/ssgrasping?rev=5d4e92f80db65973abb8dadc38d458be9c610216#5d4e92f80db65973abb8dadc38d458be9c610216" }
 dependencies = [
     { name = "ssrobot" },
 ]
@@ -1050,7 +1050,7 @@ wheels = [
 [[package]]
 name = "ssrobot"
 version = "0.0.0"
-source = { git = "https://github.com/personalrobotics/ssrobot?rev=66845ecc023d40b56e76aab2363835c933c26e70#66845ecc023d40b56e76aab2363835c933c26e70" }
+source = { git = "https://github.com/personalrobotics/ssrobot?rev=402b9c25c2e29f4d3d25864735f51b30952edfed#402b9c25c2e29f4d3d25864735f51b30952edfed" }
 
 [package.optional-dependencies]
 mujoco = [

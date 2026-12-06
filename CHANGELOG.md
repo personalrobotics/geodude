@@ -11,6 +11,12 @@
   - `GeodudeArm.open`, `GeodudeArm.close` and the recycling release call `ctx.grip`, naming what the fingers may touch, instead of checking with ssgrasping's `obstructing` and then submitting. `close` allows the object the hand holds.
   - A refused command's detail is now ssrobot's message, naming each contact as `first/second`.
   - The outcomes are unchanged: the `catalog` and `development` corpora give the same verdict for every object, and the same simulated time, as at 80edf9d.
+- **MuJoCo 4.0.1** (#287): ssrobot moves to c012b5c (MuJoCo 4.0.1, sscbirrt 4.0.0), ssgrasping to 0fc4870, ssmjviser to 1.2.0, prl_assets to 5838b06 and geodude_assets to 9b53f79.
+  - The totals are unchanged. On the `catalog` corpus, 174 of 300 objects are recycled, as at f4144bb on MuJoCo 3.14. On the `development` corpus, 197 of 200 are, with 38 of 40 rounds cleared, and every object's verdict is the same.
+  - On `catalog`, 9 objects change verdict, netting to zero:
+    - herring_tin (3004) and mustard_bottle (3037) are no longer missed;
+    - pudding_box stays attached after its release in rounds 3012 and 3019, and no longer in 3037;
+    - bleach_cleanser slips in its transfer in 3019, where the opening guard stops it.
 - **`RecyclingRun` version 5, evaluation format 11:** outcomes may carry ssgrasping's new reason `transition_unobserved`, which a version 4 decoder rejects. Geodude's hands never produce it.
 
 ## v4.0.0 (2026-11-12)

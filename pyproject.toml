@@ -20,10 +20,10 @@ dependencies = [
     # default margin (sstsr#193, #195), and StablePlacer.place, which places an object by
     # its collision geometry (sstsr#201); ssgrasping's sstsr adapter takes 4.2 or later.
     "sstsr==4.5.0",
-    # Pinned by commit: the contracts and skills this app is proven against.
-    "ssrobot[mujoco,planning] @ git+https://github.com/personalrobotics/ssrobot@c012b5cea765e1f6f8ebce6e9bb5b6920490ad14",
+    # Pinned by release: the contracts and skills this app is proven against.
+    "ssrobot[mujoco,planning]==0.1.1",
     # With its sstsr adapter (ssgrasping.sstsr), whose requirements the resolver enforces.
-    "ssgrasping[sstsr] @ git+https://github.com/personalrobotics/ssgrasping@0fc4870a3b501273283606ce4cc135a6413dff0d",
+    "ssgrasping[sstsr]==0.1.0",
     # With its placement extra: collision_shape, an object's collision geometry for
     # StablePlacer.place (prl_assets#50), each container's measured opening (#49), and the
     # grasp regions measured by recipe (#52), and flat resting faces for the scanned

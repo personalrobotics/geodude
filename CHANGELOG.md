@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **ssrobot and ssgrasping from PyPI** (ssgrasping#62): ssrobot moves from c012b5c to the 0.1.1 release, and ssgrasping from 0fc4870 to the 0.1.0 release, instead of Git commits. prl_assets and geodude_assets stay pinned by commit.
+  - Behaviour is unchanged: ssgrasping's source is identical at both, and ssrobot's differs only in `ssrobot.demo`, which Geodude does not import.
 - **Dependencies:** sstsr 4.5.0, ssgrasping cdab288 and ssmjviser 1.0.1.
   - sstsr 4.5.0 adds enveloping grips for the JACO2 only.
   - ssgrasping cdab288 adds an opt-in `assume_unobserved` for hands whose opening can't show a grasp (ssgrasping#59).

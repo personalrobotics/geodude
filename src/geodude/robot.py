@@ -18,6 +18,11 @@ execution, observation and the skills stay ssrobot's and ssgrasping's, and every
 Abort (``request_abort``) cancels the active skill (``SkillExecution.cancel``) or stops the
 active command, and leaves what the robot holds as it is: the result reports it, and
 ``holding`` still does. Nothing starts again until ``clear_abort``.
+
+``move_to``, and ``go_to`` and ``go_home`` through it, plan with the planner the
+``motion_planner`` argument names (``MOTION_PLANNERS``): sscbirrt by default, or ssompl,
+OMPL's planners, with the ``geodude[ssompl]`` extra (ssrobot#261). The skills always plan
+with sscbirrt.
 """
 
 from __future__ import annotations
@@ -46,6 +51,7 @@ from ssrobot import (
     Pose,
     RobotContext,
     RobotPackage,
+    TrajectoryProcessor,
     ValidationError,
 )
 
@@ -58,6 +64,40 @@ HOME = "ready"
 AT_GOAL_RAD = 1e-3
 """How near its goal, in every joint, an arm already is when ``go_to`` leaves it there."""
 ABORTED = "aborted by request"
+
+Motion = tuple[Planner, TrajectoryProcessor | None]
+"""What ``move_to`` plans with: a planner, and the processor that times its results, or
+None for a planner that times its own."""
+
+
+def _sscbirrt(package: RobotPackage, arm: recycling.Arm, skills: Planner) -> Motion:
+    # The arm's skill planner (recycling.planners), as move_to has always planned with:
+    # sscbirrt times its own motion, so it needs no processor.
+    return skills, None
+
+
+def _ssompl(package: RobotPackage, arm: recycling.Arm, skills: Planner) -> Motion:
+    from ompl import util as ou
+    from ssompl import OmplOptions, OmplPlanner
+    from ssrobot.planning import RestToRestProcessor
+
+    ou.setLogLevel(ou.LOG_WARN)  # OMPL logs each plan's progress to stdout by default
+    # The skill planner's 0.01 rad edge resolution; ssompl plans configuration goals only.
+    options = OmplOptions(planner="RRTConnect", simplify="reduce", resolution=0.01)
+    # ssompl returns a geometric path; the rest-to-rest processor times it.
+    return OmplPlanner(package.description, options), RestToRestProcessor()
+
+
+MOTION_PLANNERS: dict[str, Callable[[RobotPackage, recycling.Arm, Planner], Motion]] = {
+    "sscbirrt": _sscbirrt,
+    "ssompl": _ssompl,
+}
+"""Each planner ``move_to`` can plan with, by name: its construction and explicit
+configuration for one arm, given that arm's skill planner. The only code that knows which
+planner ``move_to`` uses; nothing else branches on it. ``ssompl`` needs the
+``geodude[ssompl]`` extra."""
+MOTION_PLANNER = "sscbirrt"
+"""The default ``motion_planner``."""
 
 
 @dataclass(frozen=True)
@@ -95,8 +135,9 @@ class _Held:
 class Geodude:
     """Geodude in an open ``RobotContext`` (see the module). ``tick`` is called after each
     step of the clock (a viewer refresh); ``read`` registers each object's pose, as
-    ``recycling.register`` does. Construction registers the objects on the table, builds
-    each arm's planners, and builds both planning scenes."""
+    ``recycling.register`` does. ``motion_planner`` names the planner ``move_to`` plans with
+    (``MOTION_PLANNERS``). Construction registers the objects on the table, builds each
+    arm's planners, and builds both planning scenes."""
 
     def __init__(
         self,
@@ -105,7 +146,13 @@ class Geodude:
         *,
         tick: Callable[[], None] = lambda: None,
         read: recycling.Read = recycling.pose_stub,
+        motion_planner: str = MOTION_PLANNER,
     ) -> None:
+        if motion_planner not in MOTION_PLANNERS:
+            raise ValueError(
+                f"no motion planner {motion_planner!r}; one of {sorted(MOTION_PLANNERS)}"
+            )
+        self.motion_planner = motion_planner
         self._ctx = ctx
         self._package = package
         self._tick = tick
@@ -408,12 +455,14 @@ class Geodude:
 @dataclass
 class GeodudeArm:
     """One of Geodude's arms, its components named once (``recycling.Arm``), checked
-    against the package's description, and its planners built once."""
+    against the package's description, and its planners built once: the skills'
+    (``planners``) and ``move_to``'s (``motion``)."""
 
     robot: Geodude
     side: str
     arm: recycling.Arm = field(init=False)
     planners: tuple[Planner, Planner] = field(init=False, repr=False)
+    motion: Motion = field(init=False, repr=False)
     _tare: tuple[float, ...] = field(init=False, repr=False, default=(0.0,) * 6)
 
     def __post_init__(self) -> None:
@@ -425,6 +474,8 @@ class GeodudeArm:
         description.channel(self.arm.opening)
         description.channel(self.arm.wrench)
         self.planners = recycling.planners(self.robot._package, self.arm)
+        make = MOTION_PLANNERS[self.robot.motion_planner]
+        self.motion = make(self.robot._package, self.arm, self.planners[0])
 
     @property
     def joints(self) -> tuple[str, ...]:
@@ -510,17 +561,19 @@ class GeodudeArm:
     # Motion.
 
     def move_to(self, q: Sequence[float]) -> str:
-        """Plan to the joint positions ``q`` and execute: the end state, or why it did not
-        plan. An arm already within ``AT_GOAL_RAD`` of ``q`` in every joint is not moved
-        (ssrobot#253: planning to where it is raises)."""
+        """Plan to the joint positions ``q`` with ``motion`` and execute: the end state, or
+        why it did not plan. An arm already within ``AT_GOAL_RAD`` of ``q`` in every joint
+        is not moved (ssrobot#253: planning to where it is raises)."""
         ctx = self.robot.ctx
         if all(abs(a - b) <= AT_GOAL_RAD for a, b in zip(self.joint_positions(), q, strict=True)):
             return ExecutionState.SUCCEEDED.value
-        planner, _ = self.planners
-        plan = ctx.manipulator(self.arm.manipulator).plan_to_configuration(q, planner=planner)
+        planner, processor = self.motion
+        plan = ctx.manipulator(self.arm.manipulator).plan_to_configuration(
+            q, planner=planner, processor=processor
+        )
         if not plan.succeeded:
             return f"not planned: {plan.status.value}"
-        return self.robot._wait(ctx.execute(plan, planner=planner))
+        return self.robot._wait(ctx.execute(plan, planner=planner, processor=processor))
 
     # The robot's tasks, with this arm.
 

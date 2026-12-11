@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **`move_to` with either sscbirrt or ssompl** (ssrobot#261). `Geodude(..., motion_planner="ssompl")` plans `GeodudeArm.move_to`, and `go_to` and `go_home` through it, with ssompl 0.1.0, OMPL's RRTConnect behind ssrobot's planner contract, and times its paths with ssrobot's `RestToRestProcessor`. `motion_planner="sscbirrt"`, the default, is the arm's skill planner, as before. The skills always plan with sscbirrt.
+  - `geodude.robot.MOTION_PLANNERS` maps each name to the planner and processor it builds; nothing else branches on the planner.
+  - ssompl is the optional `ssompl` extra, not a dependency: ompl 2.0.1 has wheels only for Linux x86-64 and macOS 15 or later.
+  - `scripts/planner_comparison.py` plans one `move_to` with each on the same snapshot and request, and compares the runs by meaning. CI's `planner-comparison` job checks it against [`evidence/planner-comparison/`](evidence/planner-comparison/).
+- **ssrobot 0.1.2**, which ssompl requires. Behaviour is unchanged: besides the planner conformance kit, which Geodude does not import, 0.1.2 adds `PlannerCapabilities.cancellation`, which ssrobot never reads at run time and sscbirrt now declares, and rewords two field descriptions.
+
 - **ssrobot and ssgrasping from PyPI** (ssgrasping#62): ssrobot moves from c012b5c to the 0.1.1 release, and ssgrasping from 0fc4870 to the 0.1.0 release, instead of Git commits. prl_assets and geodude_assets stay pinned by commit.
   - Behaviour is unchanged: ssgrasping's source is identical at both, and ssrobot's differs only in `ssrobot.demo`, which Geodude does not import.
 - **Dependencies:** sstsr 4.5.0, ssgrasping cdab288 and ssmjviser 1.0.1.

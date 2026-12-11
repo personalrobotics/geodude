@@ -1,0 +1,102 @@
+command: /home/siddh/code/geodude/runs/20261211T143714Z-planner-comparison.sh
+started: 2026-12-11T14:37:15Z
+host: siddh Linux 7.0.0-38-generic x86_64
+load: 0.14 0.13 0.09 2/1898 3916125
+Preparing worktree (detached HEAD 8713557)
+HEAD is now at 8713557 Plan move_to with sscbirrt or ssompl, chosen by configuration (ssrobot#261)
+commit: 8713557ee8d25c84d9bc17a191e3a9469a56ad27
+dirty: 0 paths
+Using CPython 3.13.3
+Creating virtual environment at: .venv
+Resolved 58 packages in 1ms
+   Building geodude @ file:///home/siddh/code/geodude-ssompl-20261211T143714Z
+      Built geodude @ file:///home/siddh/code/geodude-ssompl-20261211T143714Z
+Prepared 2 packages in 540ms
+Installed 55 packages in 64ms
+ + ast-serialize==0.13.1
+ + certifi==2026.10.19
+ + charset-normalizer==3.5.2
+ + cython==3.3.0
+ + fast-simplification==0.2.0
+ + geodude==4.0.0 (from file:///home/siddh/code/geodude-ssompl-20261211T143714Z)
+ + geodude-assets==0.1.0 (from git+https://github.com/personalrobotics/geodude_assets@9b53f79af2dd68a6eb14a41afde77c989a99c5dc)
+ + glfw==2.11.0
+ + idna==3.20
+ + imageio==2.38.1
+ + iniconfig==2.3.1
+ + librt==0.16.0
+ + markdown-it-py==4.2.0
+ + mdurl==0.1.2
+ + mpmath==1.3.0
+ + msgspec==0.22.0
+ + mujoco==4.0.1
+ + mujoco-core==4.0.1
+ + mujoco-studio==4.0.1
+ + mujoco-studio-wasm==4.0.1
+ + mypy==2.4.0
+ + mypy-extensions==1.1.0
+ + numpy==2.5.4
+ + numpy-stl==4.1.1
+ + ompl==2.0.1
+ + packaging==26.3
+ + pathspec==1.1.1
+ + pillow==13.0.0
+ + pluggy==1.7.0
+ + prl-assets==0.1.0 (from git+https://github.com/personalrobotics/prl_assets@5838b06bcb287633d86326920bf3647e90ba4b38)
+ + pygments==2.21.0
+ + pyopengl==3.1.10
+ + pytest==9.1.1
+ + python-utils==4.1.3
+ + pyyaml==6.0.3
+ + requests==2.34.2
+ + rich==14.3.4
+ + ruff==0.17.1
+ + scipy==1.18.1
+ + sscbirrt==4.0.0
+ + ssgrasping==0.1.0
+ + ssik==8.2.0
+ + ssmjviser==1.2.0
+ + ssompl==0.1.0
+ + ssrobot==0.1.2
+ + sstsr==4.5.0
+ + sympy==1.14.0
+ + tqdm==4.70.1
+ + trimesh==5.1.1
+ + types-pyyaml==6.0.12.20260906
+ + typing-extensions==4.16.0
+ + urllib3==2.8.0
+ + viser==1.1.1
+ + websockets==16.1.1
+ + zstandard==0.25.0
+3.13.3 (main, May 30 2025, 05:38:56) [Clang 20.1.4 ]
+ssrobot 0.1.2
+ssompl 0.1.0
+ompl 2.0.1
+sscbirrt 4.0.0
+mujoco 4.0.1
+numpy 2.5.4
+ssgrasping 0.1.0
+dirty after sync: 0 paths
+== pass 1 2026-12-11T14:37:16Z
+sscbirrt: succeeded, move_to succeeded, reached the goal: True; see /home/siddh/code/geodude/runs/20261211T143714Z-planner-comparison/1/sscbirrt
+ssompl: succeeded, move_to succeeded, reached the goal: True; see /home/siddh/code/geodude/runs/20261211T143714Z-planner-comparison/1/ssompl
+wrote comparison.json, snapshot.json, request.json to /home/siddh/code/geodude/runs/20261211T143714Z-planner-comparison/1/comparison
+== pass 2 2026-12-11T14:37:25Z
+sscbirrt: succeeded, move_to succeeded, reached the goal: True; see /home/siddh/code/geodude/runs/20261211T143714Z-planner-comparison/2/sscbirrt
+ssompl: succeeded, move_to succeeded, reached the goal: True; see /home/siddh/code/geodude/runs/20261211T143714Z-planner-comparison/2/ssompl
+wrote comparison.json, snapshot.json, request.json to /home/siddh/code/geodude/runs/20261211T143714Z-planner-comparison/2/comparison
+== repeat
+comparisons byte-identical
+sscbirrt trace.jsonl identical
+sscbirrt result.json identical
+sscbirrt run.json identical
+sscbirrt bundle/bundle.json identical
+ssompl trace.jsonl identical
+ssompl result.json identical
+ssompl run.json identical
+ssompl bundle/bundle.json identical
+0fd6554ef715bf1cab363737c6f4e4c1afa8fdbe2323d9b9e8143b8aa771e4a5  /home/siddh/code/geodude/runs/20261211T143714Z-planner-comparison/1/comparison/comparison.json
+d94f5803f75ccaa1504305d64d51277e8ca8c5b4603afe1746b5a83024f21808  /home/siddh/code/geodude/runs/20261211T143714Z-planner-comparison/1/comparison/request.json
+573d50cabdce78fd387b7e7eeca2ac9d3d4fe5e1cd54fbe156dd1cfc7f5f1ddf  /home/siddh/code/geodude/runs/20261211T143714Z-planner-comparison/1/comparison/snapshot.json
+finished: 2026-12-11T14:37:34Z
+EXIT=0

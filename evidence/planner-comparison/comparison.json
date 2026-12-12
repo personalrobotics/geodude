@@ -1,0 +1,256 @@
+{
+  "robot": "geodude",
+  "scene": {
+    "seed": 0,
+    "objects": [
+      {
+        "name": "can_0",
+        "kind": "can",
+        "position": [
+          0.14161838469038368,
+          -0.49595522347370624,
+          0.8155
+        ],
+        "quat_wxyz": [
+          0.2706675881840882,
+          0.0,
+          0.0,
+          0.9626728710764674
+        ]
+      }
+    ],
+    "fixtures": [
+      {
+        "name": "recycle_bin_0",
+        "kind": "recycle_bin",
+        "base": [
+          0.85,
+          -0.35,
+          0.01
+        ]
+      },
+      {
+        "name": "recycle_bin_1",
+        "kind": "recycle_bin",
+        "base": [
+          -0.85,
+          -0.35,
+          0.01
+        ]
+      }
+    ]
+  },
+  "snapshot": "64e6960d67d473684630437466c32a2be0001a3487f1e4b7c5d2c72651ad7508",
+  "request": {
+    "fingerprint": "a1680adbf25a98b4756c327fa2266411ae2b74a6b3466268817db99e8f6b7d47",
+    "arm": "right",
+    "group": "right_arm",
+    "goal": [
+      3.389,
+      -2.145,
+      -1.315,
+      -0.98,
+      1.787,
+      0.038
+    ],
+    "clearance_m": 0.0,
+    "seed": 0,
+    "timeout_s": 10.0
+  },
+  "pose_request": "1259594bbcce3c5c07110a009e14c37cc0634a8064d36fead97adc722b85905f",
+  "straight_line": {
+    "samples": 101,
+    "blocked": 37,
+    "blocked_by": [
+      "left_ur5e/forearm_link",
+      "left_ur5e/upper_arm_link",
+      "left_ur5e/wrist_1_link",
+      "left_ur5e/wrist_2_link"
+    ]
+  },
+  "planners": {
+    "sscbirrt": {
+      "planner": "sscbirrt-4.0.0",
+      "backend": "native",
+      "options": [],
+      "status": "succeeded",
+      "motion": {
+        "path": true,
+        "trajectory": true
+      },
+      "validation": [
+        {
+          "subject": "path",
+          "valid": true,
+          "validator": "sscbirrt 4.0.0 native",
+          "policy": "joint_l2_subdivision",
+          "guarantee": "discrete"
+        },
+        {
+          "subject": "trajectory",
+          "valid": true,
+          "validator": "sscbirrt 4.0.0 native",
+          "policy": "joint_l2_subdivision",
+          "guarantee": "discrete"
+        }
+      ],
+      "processor": null,
+      "preparation": {
+        "checks": [
+          {
+            "name": "source_motion",
+            "passed": true
+          },
+          {
+            "name": "compiled_motion",
+            "passed": true
+          },
+          {
+            "name": "description_limits",
+            "passed": true
+          },
+          {
+            "name": "effective_rates",
+            "passed": true
+          },
+          {
+            "name": "start",
+            "passed": true
+          },
+          {
+            "name": "goal",
+            "passed": true
+          }
+        ],
+        "source_valid": true,
+        "command_valid": true,
+        "geometry_preserved": false
+      },
+      "move_to": {
+        "request_is_this": true,
+        "compiled_this_preparation": true,
+        "on_this_snapshot": true
+      },
+      "execution": {
+        "state": "succeeded",
+        "goal_tolerance": 0.01,
+        "reached_goal": true
+      },
+      "bundle": {
+        "verifies": true,
+        "snapshot_recorded": true,
+        "compiled_request_matches": true,
+        "compiled_is_the_preparation": true,
+        "submission_names_it": true,
+        "terminal_state": "succeeded"
+      },
+      "pose_goal": {
+        "declared_goals": [
+          "configuration",
+          "offset",
+          "pose",
+          "tsr"
+        ],
+        "context_plan": {
+          "outcome": "result",
+          "status": "succeeded",
+          "code": null
+        },
+        "adapter_plan": {
+          "outcome": "result",
+          "status": "succeeded",
+          "code": null
+        }
+      }
+    },
+    "ssompl": {
+      "planner": "ssompl-0.1.0",
+      "backend": "ompl-2.0.1/RRTConnect",
+      "options": [
+        {
+          "code": "ompl.options",
+          "message": "planner=RRTConnect; simplify=reduce; resolution=0.01"
+        }
+      ],
+      "status": "succeeded",
+      "motion": {
+        "path": true,
+        "trajectory": false
+      },
+      "validation": [
+        {
+          "subject": "path",
+          "valid": true,
+          "validator": "ssompl-0.1.0",
+          "policy": "joint_max_subdivision",
+          "guarantee": "discrete"
+        }
+      ],
+      "processor": "RestToRestProcessor",
+      "preparation": {
+        "checks": [
+          {
+            "name": "source_motion",
+            "passed": true
+          },
+          {
+            "name": "compiled_motion",
+            "passed": true
+          },
+          {
+            "name": "description_limits",
+            "passed": true
+          },
+          {
+            "name": "effective_rates",
+            "passed": true
+          },
+          {
+            "name": "start",
+            "passed": true
+          },
+          {
+            "name": "goal",
+            "passed": true
+          }
+        ],
+        "source_valid": true,
+        "command_valid": true,
+        "geometry_preserved": false
+      },
+      "move_to": {
+        "request_is_this": true,
+        "compiled_this_preparation": true,
+        "on_this_snapshot": true
+      },
+      "execution": {
+        "state": "succeeded",
+        "goal_tolerance": 0.01,
+        "reached_goal": true
+      },
+      "bundle": {
+        "verifies": true,
+        "snapshot_recorded": true,
+        "compiled_request_matches": true,
+        "compiled_is_the_preparation": true,
+        "submission_names_it": true,
+        "terminal_state": "succeeded"
+      },
+      "pose_goal": {
+        "declared_goals": [
+          "configuration"
+        ],
+        "context_plan": {
+          "outcome": "refused",
+          "error": "CapabilityError",
+          "code": "unsupported_goal"
+        },
+        "adapter_plan": {
+          "outcome": "result",
+          "status": "invalid_input",
+          "code": "unsupported_goal"
+        }
+      }
+    }
+  }
+}

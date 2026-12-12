@@ -21,7 +21,7 @@ dependencies = [
     # its collision geometry (sstsr#201); ssgrasping's sstsr adapter takes 4.2 or later.
     "sstsr==4.5.0",
     # Pinned by release: the contracts and skills this app is proven against.
-    "ssrobot[mujoco,planning]==0.1.1",
+    "ssrobot[mujoco,planning]==0.1.2",
     # With its sstsr adapter (ssgrasping.sstsr), whose requirements the resolver enforces.
     "ssgrasping[sstsr]==0.1.0",
     # With its placement extra: collision_shape, an object's collision geometry for
@@ -37,6 +37,13 @@ dependencies = [
     # above.
     "geodude-assets @ git+https://github.com/personalrobotics/geodude_assets@9b53f79af2dd68a6eb14a41afde77c989a99c5dc",
 ]
+
+[project.optional-dependencies]
+# OMPL's planners behind ssrobot's planner contract, for GeodudeArm.move_to when a Geodude
+# is built with motion_planner="ssompl" (ssrobot#261). Not a core dependency: sscbirrt
+# stays the default and the skills' planner. ompl 2.0.1 has wheels for Linux x86-64 and
+# macOS 15 or later only.
+ssompl = ["ssompl==0.1.0"]
 
 [project.urls]
 Homepage = "https://github.com/personalrobotics/geodude"
@@ -76,7 +83,7 @@ strict = true
 files = ["src", "tests", "scripts"]
 
 [[tool.mypy.overrides]]
-module = ["mujoco.*", "sscbirrt.*", "tsr.*", "prl_assets.*", "geodude_assets.*", "mj_viser.*"]
+module = ["mujoco.*", "sscbirrt.*", "ompl.*", "ssompl.*", "tsr.*", "prl_assets.*", "geodude_assets.*", "mj_viser.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

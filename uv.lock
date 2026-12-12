@@ -219,6 +219,11 @@ dependencies = [
     { name = "sstsr" },
 ]
 
+[package.optional-dependencies]
+ssompl = [
+    { name = "ssompl" },
+]
+
 [package.dev-dependencies]
 dev = [
     { name = "mypy" },
@@ -235,9 +240,11 @@ requires-dist = [
     { name = "pyyaml", specifier = ">=6.0" },
     { name = "ssgrasping", extras = ["sstsr"], specifier = "==0.1.0" },
     { name = "ssmjviser", specifier = "==1.2.0" },
-    { name = "ssrobot", extras = ["mujoco", "planning"], specifier = "==0.1.1" },
+    { name = "ssompl", marker = "extra == 'ssompl'", specifier = "==0.1.0" },
+    { name = "ssrobot", extras = ["mujoco", "planning"], specifier = "==0.1.2" },
     { name = "sstsr", specifier = "==4.5.0" },
 ]
+provides-extras = ["ssompl"]
 
 [package.metadata.requires-dev]
 dev = [
@@ -657,6 +664,25 @@ wheels = [
 ]
 
 [[package]]
+name = "ompl"
+version = "2.0.1"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b9/a2/9c08e4699fd69bd24d4838d0000c51a0efaa1b44be8a7b347bd9a85b092e/ompl-2.0.1-cp311-cp311-macosx_15_0_arm64.whl", hash = "sha256:0d13a62b0b45cd2c60c70b7ecd6b45c23432f404ec44b2dc99ff0fb3386ef9c7", size = 2304245, upload-time = "2026-06-23T05:46:14.65Z" },
+    { url = "https://files.pythonhosted.org/packages/81/d3/8822e72b23ee33192bef245a0c7b716e4ccd26212fc4ebea68a7cd22e893/ompl-2.0.1-cp311-cp311-macosx_15_0_x86_64.whl", hash = "sha256:63d7ebae49f64743e0d4326fd92a833205a57159d492d7b49ef49ea6e1d02847", size = 3051706, upload-time = "2026-06-23T05:46:21.091Z" },
+    { url = "https://files.pythonhosted.org/packages/57/09/829fce3c265b1905bc4b11e747a39cf600f994ffcca019bb1e686f403112/ompl-2.0.1-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:52f44b44a6a3f1015813aa83f9de45d8bfe1988e55e1c807b8661a32ae8177c4", size = 4390063, upload-time = "2026-06-23T05:46:28.11Z" },
+    { url = "https://files.pythonhosted.org/packages/d3/d4/308e600af375b4120544ec8fdb7fb3a4e77bca1101b4fb97982d5182fe71/ompl-2.0.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:89ed2a4b317089480916722690d2055a9fe8489f384e7c89e671ab54dd4240f5", size = 4565484, upload-time = "2026-06-23T05:46:34.183Z" },
+    { url = "https://files.pythonhosted.org/packages/18/31/3a26c1371b5de82778914ca05ff1dbd24e5b38cbd110decb9c7dbb4d0958/ompl-2.0.1-cp312-cp312-macosx_15_0_arm64.whl", hash = "sha256:ccfc22cb870986b4720c9f722dadc03c9532ed40655662e8ca02fb6afc1991cb", size = 2304323, upload-time = "2026-06-23T05:46:16.11Z" },
+    { url = "https://files.pythonhosted.org/packages/cb/16/4d9449532f03532b1b0b12756ff690518e3171ae6a8cbc36c26e46e59e5c/ompl-2.0.1-cp312-cp312-macosx_15_0_x86_64.whl", hash = "sha256:f0a885358e37f3e34b06584ea9e83cdb000cbf3de889a0c456ad234e5e70c0c4", size = 3055309, upload-time = "2026-06-23T05:46:22.833Z" },
+    { url = "https://files.pythonhosted.org/packages/ee/c0/8115e7c09adfed6fac18f05746c603b38a76a69fee7421b70c9a568b37d8/ompl-2.0.1-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:23a0df9b698cfc310b99e06a37fca42e28d9ffb4be0a99acde5dc2968f0235d0", size = 4389643, upload-time = "2026-06-23T05:46:29.681Z" },
+    { url = "https://files.pythonhosted.org/packages/ae/6e/cfbe93750730a2e3268bfec9214cf7b6ce4488c306c6591fd6afecf0c027/ompl-2.0.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:3792acfda54e2c5a9462d92272863823c1ef6e781258341a470a198a186e5d47", size = 4566067, upload-time = "2026-06-23T05:46:36.049Z" },
+    { url = "https://files.pythonhosted.org/packages/1e/27/62aababae4b5c16f735997cff15425e8e368948aa2159d7285f82c372e42/ompl-2.0.1-cp313-cp313-macosx_15_0_arm64.whl", hash = "sha256:953662c5b109d25c05a44d7fa3ebaf51f34be4545b77c378c76d8b80d9a54ce2", size = 2304237, upload-time = "2026-06-23T05:46:17.523Z" },
+    { url = "https://files.pythonhosted.org/packages/b8/4a/786f85bdc33d9ea8bfae79e9d387bf9bba787c70575f98fb49c89544e470/ompl-2.0.1-cp313-cp313-macosx_15_0_x86_64.whl", hash = "sha256:2b457ae068fd505ff990cc363a0e0d2739ed5aa1d3dc0c553b7b24ab0b1b4ff1", size = 3055214, upload-time = "2026-06-23T05:46:24.384Z" },
+    { url = "https://files.pythonhosted.org/packages/28/ed/e9f8ac1b0be200946af715e0d4a6bb076a82ff89177588934117346d99cf/ompl-2.0.1-cp313-cp313-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:90d417436d91b139022f068d11bdd2e874dbb8467778b6c007bb4f0282b049ee", size = 4389541, upload-time = "2026-06-23T05:46:31.102Z" },
+    { url = "https://files.pythonhosted.org/packages/28/db/a9ce66a982b22f597077cef79de41e2ef5107500e3860035a8e903d02147/ompl-2.0.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:a740777f1959f3ae858d397ed1557b5a01729219f8261b0455654664f9161cd8", size = 4565961, upload-time = "2026-06-23T05:46:37.779Z" },
+]
+
+[[package]]
 name = "packaging"
 version = "26.3"
 source = { registry = "https://pypi.org/simple" }
@@ -1066,12 +1092,25 @@ wheels = [
 ]
 
 [[package]]
-name = "ssrobot"
-version = "0.1.1"
+name = "ssompl"
+version = "0.1.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/78/ac/0853576ddca1eb7fb3b7827491a5f8141e7bdf36d65f4bb56c7a5cfae9a4/ssrobot-0.1.1.tar.gz", hash = "sha256:8e219e5813bb8dece8758145e1a32d20a9c72a2f30d9da5f5fb44124cf633f75", size = 1206499, upload-time = "2026-12-07T13:37:15.746Z" }
+dependencies = [
+    { name = "ompl" },
+    { name = "ssrobot", extra = ["planning"] },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/8a/8d/2e977b959b8c5f4a7f3ff9a432474d40c76e1fc09b3f1179dd75ef03f702/ssompl-0.1.0.tar.gz", hash = "sha256:4ffb189271f4750c6a6cbe93f0a41d1919dce0e4b1d154ef1132c7c317f353c6", size = 71805, upload-time = "2026-12-11T06:19:59.709Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/fd/d3/433d0e6871949037eaa1ad807647d1157d201939c5e83d068724c0f7bae4/ssrobot-0.1.1-py3-none-any.whl", hash = "sha256:55170313942441c51cba2ed67d7791e807954802af54e0beb130263130ebc084", size = 294904, upload-time = "2026-12-07T13:37:14.339Z" },
+    { url = "https://files.pythonhosted.org/packages/74/ca/fa89ea801cd4ea7142a2ddbe540a3fa8d05e3a9d2cf17de902bd6a21871e/ssompl-0.1.0-py3-none-any.whl", hash = "sha256:d30024cb27d767f3ce0a1c3b5729240568b423f60cfc791f290caf0e98a8ed59", size = 13386, upload-time = "2026-12-11T06:19:58.307Z" },
+]
+
+[[package]]
+name = "ssrobot"
+version = "0.1.2"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/de/18/c80b9edd2571c6a0ee5ff3f4226ac949a01dc67dfb67910d473caf11e247/ssrobot-0.1.2.tar.gz", hash = "sha256:8faf1b63322dd12567986d2dbdd78500e2ea3f27908b02d098a11d1cc237003f", size = 1252609, upload-time = "2026-12-11T01:40:21.228Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/88/11/bf84caee435e9defe0e13d6d061df9408bdac9d20311569c4608983dce35/ssrobot-0.1.2-py3-none-any.whl", hash = "sha256:ed565bd9515a8c384890d33a4cacaa21fa0fde0c0cae50d70fdde4ab6df3937a", size = 317394, upload-time = "2026-12-11T01:40:19.41Z" },
 ]
 
 [package.optional-dependencies]

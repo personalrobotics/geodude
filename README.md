@@ -89,6 +89,7 @@ with RobotContext(
 
 - **Lookups:** `find_objects` and `holding`.
 - **Moves:** `go_to` takes a configuration the package names. `go_home` goes to its `ready`, carrying whatever is held.
+- **The motion planner:** `move_to`, and `go_to` and `go_home` through it, plan with the planner `Geodude(ctx, package, motion_planner=...)` names: `"sscbirrt"`, the default, or `"ssompl"`, OMPL's planners, which needs the `ssompl` extra (`uv sync --extra ssompl`). `geodude.robot.MOTION_PLANNERS` builds each, with its options and the processor its results need. The skills always plan with sscbirrt. `scripts/planner_comparison.py` compares the two on one `move_to` ([`evidence/planner-comparison/`](evidence/planner-comparison/)).
 - **Per arm** (`robot.left` and `robot.right`): joint positions, the end-effector pose, the wrist wrench and its tare, and the gripper's `open` and `close`. `open` refuses while the hand holds an object.
 - **Results:** every call returns a `TaskResult`. It is true when the call succeeded, and it records the object, the arm, whether the object is held and attached, and the skills' own results.
 - **Abort:** `request_abort` cancels the active skill and leaves what is held as it is, reported so. Every call is refused until `clear_abort`.

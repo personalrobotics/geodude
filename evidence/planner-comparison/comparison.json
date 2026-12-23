@@ -72,7 +72,12 @@
     "sscbirrt": {
       "planner": "sscbirrt-4.0.0",
       "backend": "native",
-      "options": [],
+      "options": [
+        {
+          "code": "sscbirrt.options",
+          "message": "timeout=10.0; max_iterations=100000; membership_tolerance=0.001; connection_tolerance=0.001; edge_resolution=0.01; progress_tolerance=1e-06; projection_progress_tolerance=1e-06; step_size=0.1; start_sample_probability=0.1; goal_sample_probability=0.1; extend_steps=None; connect_steps=None; max_projection_iters=50; sample_draws=100; num_tree_roots=100; max_per_draw=None; smooth_path=True; smoothing_iterations=50; smoothing_patience=15; shorten_endpoints=True; continuous_joints=[False, False, False, False, False, False]; line_margin_m=2.5e-05"
+        }
+      ],
       "status": "succeeded",
       "motion": {
         "path": true,
@@ -154,12 +159,12 @@
         "context_plan": {
           "outcome": "result",
           "status": "succeeded",
-          "code": null
+          "code": "sscbirrt.options"
         },
         "adapter_plan": {
           "outcome": "result",
           "status": "succeeded",
-          "code": null
+          "code": "sscbirrt.options"
         }
       }
     },

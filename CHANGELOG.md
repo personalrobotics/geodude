@@ -4,7 +4,10 @@
 
 - **ssrobot 0.1.3 and ssgrasping 0.1.1** (personalrobotics/ssrobot#338). ssrobot's `CBiRRT` now keeps a path constraint exactly: it plans each straight line narrowed by 2 mm and refuses one too thin for that, so Geodude's 2 mm line no longer plans.
   - `recycling.LINE_TOLERANCE_M` is 4 mm, from 2 mm: narrowed, it plans the corridor 2 mm planned before, now guaranteed inside the declared line.
-  - The `catalog` and `development` corpora, compared below.
+  - On the `catalog` corpus, 176 of 300 objects are recycled, from 174 at 88fe6b3, and 2 of 60 rounds cleared, from 1. Nine objects change verdict, netting +2: master_chef_can (3006) and bleach_cleanser (3019) no longer fail at `drop.transfer`; pudding_box fails at `drop.release` in 3037 instead of 3012 and 3019; bleach_cleanser (3033) is recycled without recovery; mustard_bottle (3037) is `grasp.obstructed:missed` instead of recycled at its retry; and power_drill, unsupported, finds no plan for a different stage in 3002 and 3026.
+  - On the `development` corpus, 197 of 200 are recycled and 38 of 40 rounds cleared, as at 88fe6b3. Three pop_tarts_case objects change verdict, netting zero (19, 24, 34).
+  - No line is refused as too thin and no plan fails the exact check. Every round's plans and timing differ, so the changes are not attributed to the line or to planning separately.
+  - The planner comparison's `comparison.json` now records sscbirrt's `sscbirrt.options` diagnostic (ssrobot#327); nothing else in it changes.
 - **`move_to` with either sscbirrt or ssompl** (ssrobot#261). `Geodude(..., motion_planner="ssompl")` plans `GeodudeArm.move_to`, and `go_to` and `go_home` through it, with ssompl 0.1.0, OMPL's RRTConnect behind ssrobot's planner contract, and times its paths with ssrobot's `RestToRestProcessor`. `motion_planner="sscbirrt"`, the default, is the arm's skill planner, as before. The skills always plan with sscbirrt.
   - `geodude.robot.MOTION_PLANNERS` maps each name to the planner and processor it builds; nothing else branches on the planner.
   - ssompl is the optional `ssompl` extra, not a dependency: ompl 2.0.1 has wheels only for Linux x86-64 and macOS 15 or later.

@@ -70,7 +70,8 @@ those.
   timed trajectory, validated under `joint_l2_subdivision`, and needs no processor.
   ssompl returns a path alone, validated under `joint_max_subdivision`, and records its
   options in an `ompl.options` diagnostic; `RestToRestProcessor` times it. sscbirrt
-  4.0.0 records no options on its results.
+  records its options in an `sscbirrt.options` diagnostic (ssrobot 0.1.3,
+  personalrobotics/ssrobot#327).
 - **A backend-specific refusal is typed.** For the pose goal, sscbirrt declares
   configuration, offset, pose and TSR goals, and plans it. ssompl declares configuration
   goals only: `ctx.plan` refuses the request before planning with a `CapabilityError`
@@ -82,10 +83,10 @@ those.
 
 - **`comparison.json`, `snapshot.json`, `request.json`:** the comparison and the inputs
   both runs shared, from the first of two passes in
-  `20261211T143714Z-planner-comparison.log`.
-- **`20261211T143714Z-planner-comparison.sh`** and **`.log`:** the script that ran it
-  and its log: the commit (8713557, clean), the host's load, the installed versions
-  (ssrobot 0.1.2, ssompl 0.1.0, ompl 2.0.1, sscbirrt 4.0.0, MuJoCo 4.0.1), each run's
+  `20261223T031533Z-planner-comparison.log`.
+- **`20261223T031533Z-planner-comparison.sh`** and **`.log`:** the script that ran it
+  and its log: the commit (efe131d, clean), the host's load, the installed versions
+  (ssrobot 0.1.3, ssompl 0.1.0, ompl 2.0.1, sscbirrt 4.0.0, MuJoCo 4.0.1), each run's
   outcome, the repeat check, and the files' SHA-256.
 
 The run bundles, about 40 MB each, are not committed. CI's `planner-comparison` job

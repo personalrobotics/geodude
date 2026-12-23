@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **ssrobot 0.1.3 and ssgrasping 0.1.1** (personalrobotics/ssrobot#338). ssrobot's `CBiRRT` now keeps a path constraint exactly: it plans each straight line narrowed by 2 mm and refuses one too thin for that, so Geodude's 2 mm line no longer plans.
+  - `recycling.LINE_TOLERANCE_M` is 4 mm, from 2 mm: narrowed, it plans the corridor 2 mm planned before, now guaranteed inside the declared line.
+  - The `catalog` and `development` corpora, compared below.
 - **`move_to` with either sscbirrt or ssompl** (ssrobot#261). `Geodude(..., motion_planner="ssompl")` plans `GeodudeArm.move_to`, and `go_to` and `go_home` through it, with ssompl 0.1.0, OMPL's RRTConnect behind ssrobot's planner contract, and times its paths with ssrobot's `RestToRestProcessor`. `motion_planner="sscbirrt"`, the default, is the arm's skill planner, as before. The skills always plan with sscbirrt.
   - `geodude.robot.MOTION_PLANNERS` maps each name to the planner and processor it builds; nothing else branches on the planner.
   - ssompl is the optional `ssompl` extra, not a dependency: ompl 2.0.1 has wheels only for Linux x86-64 and macOS 15 or later.

@@ -157,9 +157,11 @@ moves through free space, keep from the worktop, the bins and the other objects
 (``PlanningRequest.clearance_m``). Over 100 seeds of four cans, racing: 380 cans
 recycled against 344 with none (personalrobotics/ssrobot#183). Without it, a held object
 put back on the worktop was carried grazing a can, and knocked it over (#272)."""
-LINE_TOLERANCE_M = 0.002
+LINE_TOLERANCE_M = 0.004
 """How far a straight approach or lift may stray from its line (``GraspSpec``'s
-``line_tolerance_m``, 1 mm by default). After rest, the arm arrives at a pregrasp 0.6 mm
+``line_tolerance_m``, 3 mm by default). ssrobot 0.1.3's ``CBiRRT`` plans a line narrowed
+by 2 mm and keeps the declared line exactly (personalrobotics/ssrobot#338), so 4 mm
+plans the corridor 2 mm planned before. After rest, the arm arrives at a pregrasp 0.6 mm
 across its approach line at the median and 1.9 mm at p95, over 71 approaches in 20 seeds
 (personalrobotics/ssrobot#206), so the approach planned ahead continues from inside its
 line. The tradeoff: the wider line changes which grasps are made, so which cans fail

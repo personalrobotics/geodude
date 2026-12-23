@@ -21,9 +21,9 @@ dependencies = [
     # its collision geometry (sstsr#201); ssgrasping's sstsr adapter takes 4.2 or later.
     "sstsr==4.5.0",
     # Pinned by release: the contracts and skills this app is proven against.
-    "ssrobot[mujoco,planning]==0.1.2",
+    "ssrobot[mujoco,planning]==0.1.3",
     # With its sstsr adapter (ssgrasping.sstsr), whose requirements the resolver enforces.
-    "ssgrasping[sstsr]==0.1.0",
+    "ssgrasping[sstsr]==0.1.1",
     # With its placement extra: collision_shape, an object's collision geometry for
     # StablePlacer.place (prl_assets#50), each container's measured opening (#49), and the
     # grasp regions measured by recipe (#52), and flat resting faces for the scanned

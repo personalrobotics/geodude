@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# The planner comparison (ssrobot#261) on Linux, twice, from a clean worktree at the commit.
+# The planner comparison (ssrobot#261), on ssrobot 0.1.3 (ssrobot#338), on Linux, twice, from a clean worktree at the commit.
 set -euo pipefail
-TS=20261211T143714Z
-COMMIT=8713557
+TS=20261223T031533Z
+COMMIT=efe131d
 export PATH=$HOME/.local/bin:$PATH
 export OPENBLAS_CORETYPE=Haswell
 unset VIRTUAL_ENV
@@ -10,7 +10,7 @@ OUT=$HOME/code/geodude/runs/$TS-planner-comparison
 WT=$HOME/code/geodude-ssompl-$TS
 echo "command: $0"; echo "started: $(date -u +%FT%TZ)"; echo "host: $(hostname) $(uname -srm)"; echo "load: $(cat /proc/loadavg)"
 cd $HOME/code/geodude
-git fetch -q origin ssompl-move-to
+git fetch -q origin ssrobot-0.1.3
 git worktree add --detach "$WT" "$COMMIT"
 cd "$WT"
 echo "commit: $(git rev-parse HEAD)"; echo "dirty: $(git status --porcelain | wc -l) paths"
